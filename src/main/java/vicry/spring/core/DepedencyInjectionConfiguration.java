@@ -1,0 +1,33 @@
+package vicry.spring.core;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import vicry.spring.core.data.Bar;
+import vicry.spring.core.data.Foo;
+import vicry.spring.core.data.FooBar;
+
+public class DepedencyInjectionConfiguration {
+
+    @Primary
+    @Bean
+    public Foo fooFirst(){
+        return new Foo();
+    }
+
+    @Bean
+    public Foo fooSecond(){
+        return new Foo();
+    }
+
+
+    @Bean
+    public Bar bar(){
+        return new Bar();
+    }
+
+    @Bean
+    public FooBar fooBar(@Qualifier("fooSecond") Foo foo, Bar bar){
+        return new FooBar(foo, bar);
+    }
+}
